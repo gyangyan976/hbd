@@ -125,6 +125,7 @@
             margin: 20px 0;
         }
 
+        /* 📸 ပုံတွေကို အောက်ကနေ အပေါ်တက်လာမယ့် Effect သတ်မှတ်ချက် */
         .collage img {
             width: 100%;
             height: 150px;
@@ -133,10 +134,23 @@
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
             border: 3px solid #fff;
             transition: transform 0.3s;
+            opacity: 0;
+            transform: translateY(40px); /* စစချင်း အောက်မှာ ၄၀ ပစ်ဆယ် နိမ့်ထားမယ် */
         }
 
+        /* Section 2 အသက်ဝင်လာတာနဲ့ ပုံတွေကို အောက်ကနေ ပင့်တင်ပေးမယ့် Class */
+        .section.active .collage img {
+            animation: slideUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        /* ပုံတစ်ပုံချင်းစီ စက္ကန့်လေးနည်းနည်းစီခြားပြီး တစ်ဆင့်ချင်းစီ တက်လာအောင် Delay လုပ်ခြင်း */
+        .section.active .collage img:nth-child(1) { animation-delay: 0.1s; }
+        .section.active .collage img:nth-child(2) { animation-delay: 0.3s; }
+        .section.active .collage img:nth-child(3) { animation-delay: 0.5s; }
+        .section.active .collage img:nth-child(4) { animation-delay: 0.7s; }
+
         .collage img:hover {
-            transform: scale(1.05) rotate(2deg);
+            transform: scale(1.05) rotate(2deg) translateY(0) !important;
         }
 
         /* Buttons */
@@ -180,6 +194,18 @@
             from { opacity: 0; transform: translateY(-20px); }
             to { opacity: 1; transform: translateY(0); }
         }
+
+        /* 🚀 အောက်ကနေ အပေါ်ပင့်တက်လာမယ့် Keyframe */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
     </style>
 </head>
 <body>
@@ -206,12 +232,12 @@
 
             <p class="clickable-text" onclick="checkTimeForSection2()">မွေးနေ့လက်ဆောင်လေး ကြိုကြည့်ရအောင် 👉 Click Here</p>
 
-            <!-- Funny Letter (မွေးနေ့မရောက်မချင်း ဒါပဲပြမယ်) -->
+            <!-- Funny Letter -->
             <div id="funnyLetter" class="funny-card">
                 <h3>ဟဲ့!! 🤫</h3>
                 <p style="margin-top: 10px; font-size: 0.95rem; line-height: 1.5; color: #ff4a7d;">
                     မွေးနေ့က မရောက်သေးဘူးနော် ! <br>
-                    ၁၂ နာရီတိတိကျမှ ပြန်လာဖွင့်ကြည့် <br>
+                    ၁၂ နာရီတိတိကျမှ ပြန်လာဖွင့်ကြည့်" <br>
                     see you...
                 </p>
             </div>
@@ -221,9 +247,9 @@
         <!-- ================= SECTION 2: PHOTO COLLAGE & MUSIC ================= -->
         <div id="section2" class="section">
             <h1 style="color: #ff4a7d;">Happy 20th Birthday! 🥳</h1>
-            <p>မွေးနေ့ရှင်လေး ရောက်လာပြီမို့ သီချင်းလေးနဲ့ ကြိုဆိုပါတယ်!</p>
+            <p style="margin-bottom: 10px;">မွေးနေ့ရှင်လေး ရောက်လာပြီမို့ သီချင်းလေးနဲ့ ကြိုဆိုပါတယ်!</p>
             
-            <!-- သင့်ပုံ ၄ ပုံ (GitHub ထဲတင်ထားတဲ့ နာမည်အတိုင်း) -->
+            <!-- သင့်ပုံ ၄ ပုံ -->
             <div class="collage">
                 <img src="img1.jpg" alt="Friend 1">
                 <img src="img2.jpg" alt="Friend 2">
@@ -241,8 +267,8 @@
             
             <div class="wish-letter">
                 <p>🎂 <b>ချစ်ရတဲ့ သူငယ်ချင်းသို့...</b><br><br>
-                ဒီနေ့မှာ အသက် ၂၀ တင်းတင်း ပြည့်သွားပြီနော်။ ( ဝမ်းသာပါတယ် ဟိ") ဆယ်ကျော်သက်အရွယ်ကနေ လူကြီးပိုင်းထဲကို စဝင်လာတဲ့ ဒီခြေလှမ်းမှာဖြစ်ချင်တဲ့ ဆန္ဒတွေအကုန်လုံး တစ်ခုမကျန် ပြည့်ဝပါစေ။<br><br>
-                နင်နဲ့အတူရှိခဲ့တဲ့ အမှတ်တရတွေက ငါ့အတွက် အမြဲတန်ဖိုးရှိပါတယ်။ ဘဝမှာ အခက်ဲတွေ ရှိခဲ့ရင်လည်းအေးဆေးပါ တူတူကျော်ကြတာပေါ့ ဘာပဲဖြစ်ဖြစ် ဒီထက်မက ပိုပြီးလှပ၊ ပိုပြီးအောင်မြင်တဲ့ ဘဝခရီးလမ်းကို ပိုင်ဆိုင်နိုင်ပါစေ။ စိတ်ချမ်းသာ ကိုယ်ကျန်းမာနဲ့ အမြဲပြုံးပျော်နိုင်ပါစေနော်! သူငယ်ဂျိုး 🎉🍰 2 နှစ်စာရှယ်ကြီးလုပ်ပေးလိုက်ပြီ </p>
+                ဒီနေ့မှာ အသက် ၂၀ တင်းတင်း ပြည့်သွားပြီနော်။ (ဝမ်းသာပါတယ် ဟိ") ဆယ်ကျော်သက်အရွယ်ကနေ လူကြီးပိုင်းထဲကို စဝင်လာတဲ့ ဒီခြေလှမ်းမှာဖြစ်ချင်တဲ့ ဆန္ဒတွေအကုန်လုံး တစ်ခုမကျန် ပြည့်ဝပါစေ။<br><br>
+                နင်နဲ့အတူရှိခဲ့တဲ့ အမှတ်တရတွေက ငါ့အတွက် အမြဲတန်ဖိုးရှိပါတယ်။ ဘဝမှာ အခက်အခဲတွေ ရှိခဲ့ရင်လည်းအေးဆေးပါ တူတူကျော်ကြတာပေါ့ ဘာပဲဖြစ်ဖြစ် ဒီထက်မက ပိုပြီးလှပ၊ ပိုပြီးအောင်မြင်တဲ့ ဘဝခရီးလမ်းကို ပိုင်ဆိုင်နိုင်ပါစေ။ စိတ်ချမ်းသာ ကိုယ်ကျန်းမာနဲ့ အမြဲပြုံးပျော်နိုင်ပါစေနော်! သူငယ်ဂျိုး 🎉🍰 2 နှစ်စာရှယ်ကြီးလုပ်ပေးလိုက်ပြီ </p>
             </div>
 
             <button class="btn" onclick="goToSection2()" style="background: #777; margin-right: 10px;">Back to Photos</button>
@@ -251,8 +277,7 @@
     </div>
 
     <script>
-        // 🛠️ စမ်းသပ်ရန်အတွက် ရက်စွဲကို July 15 (မနေ့ကရက်စွဲ) ဟု ပြောင်းထားသည်
-        // ⚠️ သတိပြုရန် - စမ်းသပ်ပြီးပါက မွေးနေ့ရှင်ဆီမပို့မီ 17 ဟု ပြန်ပြင်ရပါမည်
+        // 🛠️ စမ်းသပ်ရန် July 15 ဟု ထားပေးထားဆဲဖြစ်သည်
         const birthday = new Date("July 15, 2026 00:00:00").getTime();
 
         // Countdown System
@@ -281,11 +306,9 @@
             const now = new Date().getTime();
             
             if (now < birthday) {
-                // ၁၂ နာရီမထိုးသေးရင် Funny Letter ပြမယ်
                 const funnyLetter = document.getElementById("funnyLetter");
                 funnyLetter.style.display = "block";
             } else {
-                // ၁၂ နာရီကျော်သွားရင် Section 2 သို့သွားပြီး သီချင်းစဖွင့်မယ်
                 switchSection("section1", "section2");
                 playBirthdaySong();
             }
@@ -305,16 +328,13 @@
             });
         }
 
-        // Section 3 သို့ကူးပြောင်းခြင်း (သီချင်း ဆက်ပွင့်နေပါမည်)
         function goToSection3() {
             switchSection("section2", "section3");
         }
 
-        // Section 2 သို့ပြန်သွားခြင်း
         function goToSection2() {
             switchSection("section3", "section2");
         }
     </script>
 </body>
-  </html>
-  
+</html>
